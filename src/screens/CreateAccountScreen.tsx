@@ -9,6 +9,7 @@ export const CreateAccountScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [companyName, setCompanyName] = useState("");
+  const [agency, setAgency] = useState("");
 
   const inputFields = [
     {
@@ -51,15 +52,21 @@ export const CreateAccountScreen = () => {
         setCompanyName(e.target.value),
     },
   ];
+  const isCreateAccountDisabled =
+    !fullName.trim() ||
+    !phoneNumber.trim() ||
+    !email.trim() ||
+    !password.trim() ||
+    !agency;
 
   return (
     <div className="flex flex-col justify-between h-full gap-8 px-5 py-10">
       <div className="flex flex-col gap-4">
-        <h1 className="text-left text-[#1D2226] normal-case font-medium text-[26px]/[26px] mb-2.5 w-4/5">
-          Create your PopX account
+        <h1 className="text-left text-[#1D2226] normal-case font-medium text-[24px]/[30px] mb-2.5">
+          Create your <br /> PopX account
         </h1>
 
-        <div className="flex flex-col w-full gap-4">
+        <div className="flex flex-col w-full gap-6">
           {inputFields.map((val, idx) => (
             <FloatingInput
               key={idx}
@@ -72,8 +79,8 @@ export const CreateAccountScreen = () => {
           ))}
         </div>
         <div>
-          <p className="mb-2 text-sm font-medium text-[#1D2226]">
-            Are you an Agency?*
+          <p className="mb-2 text-xs font-medium text-[#1D2226]">
+            Are you an Agency?<span className="text-[#DD4A3D]">*</span>
           </p>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
@@ -82,10 +89,12 @@ export const CreateAccountScreen = () => {
                 id="yes"
                 name="agency"
                 value="yes"
+                checked={agency === "yes"}
+                onChange={(e) => setAgency(e.target.value)}
                 className="w-5 h-5 accent-[#642AF5]"
               />
 
-              <label htmlFor="yes" className="text-sm">
+              <label htmlFor="yes" className="text-xs">
                 Yes
               </label>
             </div>
@@ -95,10 +104,12 @@ export const CreateAccountScreen = () => {
                 id="no"
                 name="agency"
                 value="no"
+                checked={agency === "no"}
+                onChange={(e) => setAgency(e.target.value)}
                 className="w-5 h-5 accent-[#642AF5]"
               />
 
-              <label htmlFor="no" className="text-sm">
+              <label htmlFor="no" className="text-xs">
                 No
               </label>
             </div>
@@ -107,6 +118,7 @@ export const CreateAccountScreen = () => {
       </div>
       <button
         className="rounded-md bg-[#6C25FF] p-2.5 text-sm font-normal text-white disabled:bg-[#CBCBCB]"
+        disabled={isCreateAccountDisabled}
         onClick={() => navigate("/profile")}
       >
         Create Account

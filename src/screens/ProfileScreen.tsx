@@ -10,7 +10,7 @@ export const ProfileScreen = () => {
       </header>
 
       <div className="py-6 flex flex-col gap-6 flex-1">
-        <div className="flex items-start justify-start gap-6">
+        <div className="flex items-start justify-start gap-2">
           <div className="relative w-fit px-4">
             <img
               src={profileImg}

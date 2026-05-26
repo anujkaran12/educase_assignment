@@ -26,12 +26,12 @@ export const LoginScreen = () => {
 
   return (
     <div className="flex flex-col justify-start gap-6 px-5 py-10">
-      <div className="w-4/5">
+      <div>
         <h1 className="text-left text-[#1D2226] normal-case font-medium text-[24px]/[30px] mb-2.5">
           Sign in to your <br /> PopX account
         </h1>
-        <p className="font-normal text-[#1D2226] opacity-50">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        <p className=" text-sm font-normal text-[#1D2226] opacity-45">
+          Lorem ipsum dolor sit amet, <br /> consectetur adipiscing elit,
         </p>
       </div>
       <div className="flex flex-col w-full gap-4">

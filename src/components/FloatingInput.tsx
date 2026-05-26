@@ -56,7 +56,7 @@ export const FloatingInput: React.FC<IFloatingInputProps> = ({
         "
       >
         {label}
-        {mandatory && <span className="text-[#DD4A3D]"> *</span>}
+        {mandatory && <span className="text-[#DD4A3D]">*</span>}
       </label>
     </div>
   );
